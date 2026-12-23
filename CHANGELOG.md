@@ -1,6 +1,13 @@
 # Changelog
 
-## 1.4.0 � SW-2026-005, unreleased
+## 1.4.1 — Ecosystem Readiness v1 (internal candidate)
+
+- Added Routine-owned signature permission `com.terinit.rhythmicroutine.permission.READ_POLICY` and read-only `RoutinePolicyProvider` (`content://${applicationId}.policy/v1/snapshot`) for Rhythmic Home, projecting persisted native effective-restriction decisions under `NativePolicyPersistence.withReadSnapshot` (64 KiB cap, monotonic revision, `CompanionTrust` runtime verification, write/batch/call/openFile denied).
+- Added `<queries>` for `com.terinit.rhythmichome` and `com.terinit.rhythmichabits` and explicit `com.terinit.rhythmicmeditation.permission.STATUS_ACCESS` in `app.config.ts`.
+- Added local-first `ResearchExportService` (JSON + CSV, excluding partner credentials/hashes) wired to Settings for `TER-RES-RHY-2027-001` longitudinal tracking.
+- Updated `STATUS.md` from stale `1.2.0` to `1.4.1` and bumped `versionCode` to `12` (universal `arm64-v8a` + `armeabi-v7a` target).
+
+## 1.4.0 — SW-2026-005, unreleased
 
 Repair Attention Day boundaries, morning and restorative enforcement, exact companion evidence and persistent gate actions. Reconciled allowance exhaustion allocates cooldowns to the affected group after leaving its app. Includes approved Accountability Emergency Access policy. Verified 596 JS and 177 native tests, typecheck/lint, independent review and the Sunday physical cooldown transition. T19 deferred by owner; code 11 is an internal diagnostic build.
 
@@ -10,13 +17,13 @@ All notable changes to Rhythmic-Routine are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.2.0] — 2026-09-26
+## [1.2.0] â€” 2026-09-26
 
 ### Added
 - **Productive Attention Exchange:** the first two daily cooldowns remain timer-only. Cooldown #3 requires 60 verified reading minutes + 36 dwell-qualified pages; each subsequent cooldown adds +30 minutes and +11 pages. Daily cumulative evidence is not spent, and both reading time and qualified pages are mandatory for every gated cooldown.
 - **Rhythmic Reader V2 evidence:** daily verified active reading and dwell-qualified pages for the device-local calendar day, exposed through a signature-protected cross-app provider. Gated re-entry fails closed when Reader evidence is absent or incompatible.
 - **Reading quota surfaces:** Routine Today "Reading quota" card with daily verified totals, active cooldown quota progress, and the next cooldown target; Reader Today quota preview refreshed every 15 seconds; focused Routine evidence refresh every 30 seconds.
-- **Routine → Reader quota preview:** a signature-protected read-only provider publishes the next daily cooldown requirement to the signed Reader client. Reader now requests `com.terinit.rhythmicreader.permission.RECOVERY`; unauthorized callers remain denied.
+- **Routine â†’ Reader quota preview:** a signature-protected read-only provider publishes the next daily cooldown requirement to the signed Reader client. Reader now requests `com.terinit.rhythmicreader.permission.RECOVERY`; unauthorized callers remain denied.
 - **Settings access:** gear entry from the main Routine headers; Accountability continues to be managed from Settings.
 - **Explicit Risk Group assignment:** classifying an app as Risk requires an explicit group selection with no silent Social fallback, and custom Risk Groups remain visible on Today.
 - **Daily allowance/cycle presentation:** every Risk Group card shows used/allowance counters, remaining cycle time, and the zero-allowance state.
@@ -31,7 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Accountability hardening:** a central protected mutation boundary with immutable approval payloads and execution-time stale-state checks; persistent per-partner lockout; SecureStore-backed credentials; protected reset and protected Emergency Access; last-enabled-partner invariant.
 
 ### Platform Status
-- **Android:** Owner-accepted private/internal release. Routine↔Reader signature-protected IPC verified on-device. Productive Attention, Accountability, quota sync, and core application behaviour accepted by owner.
+- **Android:** Owner-accepted private/internal release. Routineâ†”Reader signature-protected IPC verified on-device. Productive Attention, Accountability, quota sync, and core application behaviour accepted by owner.
 - **iOS:** Source implementation remains experimental/unverified for this internal Android release.
 - **Web:** Development/testing environment only.
 
@@ -40,7 +47,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `npm run typecheck` (0 errors), `npm run lint` (0 errors / 0 warnings), and `npx expo export --platform web` complete cleanly.
 - Native Android: `:rhythm-device:testDebugUnitTest`, `:rhythm-device:compileDebugKotlin`, `:app:assembleDebug`, the stable internal release APK, and the standalone QA APK all build successfully; the QA APK verification script passes.
 
-## [1.1.0] — 2026-09-19
+## [1.1.0] â€” 2026-09-19
 
 ### Added
 - **Accountability Partner System:** Local-first, zero-backend partner accountability model supporting multiple partners with granular metadata (name, relationship label).
@@ -73,7 +80,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **ESLint:** Clean lint run with 0 errors and 0 warnings (`expo lint`).
 - **Expo Bundler:** Clean Android bundle export (`5.4MB HBC bundle`) with zero unresolved dependencies or module errors.
 
-## [1.0.1] — 2026-09-03
+## [1.0.1] â€” 2026-09-03
 
 ### Added
 - Per-Risk-app daily usage allowances with a 30-minute default.
@@ -113,7 +120,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Standalone Android candidate installed and owner-accepted.
 - Dedicated final overlay regression: deferred as a non-blocking post-release smoke check.
 
-## [1.0.0] — 2026-09-01
+## [1.0.0] â€” 2026-09-01
 
 ### Added
 - **Morning Buffer:** Intentional morning boundary preventing distracting feeds before wake-up goals.

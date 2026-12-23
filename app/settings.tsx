@@ -6,6 +6,7 @@ import {
   ScrollView,
   TouchableOpacity,
   Platform,
+  Share,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
@@ -21,6 +22,7 @@ import {
   Info,
   ShieldAlert,
   Users,
+  Download,
 } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
 import { colors, radii, shadows } from '../src/theme/tokens';
@@ -30,6 +32,11 @@ import RhythmDeviceModule, { getRhythmNativeModuleDiagnostics } from '../modules
 import { AndroidAccessibilityDisclosure } from '../src/components/AndroidAccessibilityDisclosure';
 import { ExpoGoDevBanner } from '../src/components/ExpoGoDevBanner';
 import { deriveNativePolicyReadiness } from '../src/domain/rhythm/nativePolicyReadiness';
+import {
+  formatRoutineResearchExportCsv,
+  formatRoutineResearchExportJson,
+} from '../src/platform/export/ResearchExportService';
+import { LocalInsightsRepository } from '../src/domain/insights/LocalInsightsRepository';
 
 export default function SettingsScreen() {
   const router = useRouter();
@@ -47,7 +54,13 @@ export default function SettingsScreen() {
   const [diagnostics, setDiagnostics] = useState<any>(null);
   const [moduleDiagnostics, setModuleDiagnostics] = useState<any>(null);
   const [syncDiagnostics, setSyncDiagnostics] = useState<any>(null);
+  const [exportStatus, setExportStatus] = useState<string | null>(null);
   const apps = usePrototypeStore((s) => s.apps);
+  const riskGroups = usePrototypeStore((s) => s.riskGroups);
+  const routineWindows = usePrototypeStore((s) => s.routineWindows);
+  const activeRestorativeGates = usePrototypeStore((s) => s.activeRestorativeGates);
+  const morningMeditation = usePrototypeStore((s) => s.morningMeditation);
+  const dailyAttentionExchange = usePrototypeStore((s) => s.dailyAttentionExchange);
 
   const collectDiagnostics = async () => {
     const moduleDiag = getRhythmNativeModuleDiagnostics();
@@ -170,6 +183,34 @@ export default function SettingsScreen() {
       summary: 'Reset all Rhythmic Routine local settings and accountability protection',
       payload: {},
     });
+  };
+
+  const handleResearchExport = async (format: 'json' | 'csv') => {
+    try {
+      setExportStatus('Preparing export…');
+      const { storage } = getPlatformServices();
+      const repo = new LocalInsightsRepository(storage, routineWindows);
+      const dailySummaries = await repo.getRecentDailySummaries(90);
+      const input = {
+        appVersion: '1.4.1',
+        attentionDayId: dailyAttentionExchange?.attentionDayId,
+        riskGroups,
+        dailySummaries,
+        activeRestorativeGates,
+        morningMeditation,
+      };
+      const content =
+        format === 'json'
+          ? formatRoutineResearchExportJson(input)
+          : formatRoutineResearchExportCsv(input);
+      await Share.share({
+        title: `rhythmic-routine-export-${format.toUpperCase()}`,
+        message: content,
+      });
+      setExportStatus(`Exported ${dailySummaries.length} day(s) as ${format.toUpperCase()}.`);
+    } catch {
+      setExportStatus('Export cancelled or unavailable.');
+    }
   };
 
   return (
@@ -351,6 +392,41 @@ export default function SettingsScreen() {
             <ShieldCheck size={18} color={colors.forest} />
             <Text style={styles.checkText}>Current active engine state: {rhythmState}</Text>
           </View>
+        </View>
+
+        {/* Local Research Data Export */}
+        <View style={styles.card}>
+          <View style={styles.cardHeaderRow}>
+            <View style={styles.iconCircle}>
+              <Download size={20} color={colors.forest} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.cardTitle}>Research Data Export</Text>
+              <Text style={styles.cardSub}>Local-first JSON / CSV (no partner credentials)</Text>
+            </View>
+          </View>
+          <Text style={styles.cardText}>
+            Share up to 90 days of daily rhythm summaries, risk group parameters, and gate metadata for personal tracking or TER-RES-RHY-2027-001 research.
+          </Text>
+          <View style={{ flexDirection: 'row', gap: 10, marginTop: 12 }}>
+            <TouchableOpacity
+              style={[styles.permissionBtn, { flex: 1, marginTop: 0 }]}
+              activeOpacity={0.8}
+              onPress={() => handleResearchExport('json')}
+            >
+              <Text style={styles.permissionBtnText}>Export JSON</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.permissionBtn, { flex: 1, marginTop: 0, backgroundColor: colors.forestDark }]}
+              activeOpacity={0.8}
+              onPress={() => handleResearchExport('csv')}
+            >
+              <Text style={styles.permissionBtnText}>Export CSV</Text>
+            </TouchableOpacity>
+          </View>
+          {exportStatus ? (
+            <Text style={[styles.checkText, { marginTop: 8 }]}>{exportStatus}</Text>
+          ) : null}
         </View>
 
         {/* Prototype Actions */}

@@ -5,7 +5,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   name: 'Rhythmic-Routine',
   slug: 'Rhythmic-Routine',
   scheme: 'rhythmic-routine',
-  version: '1.4.0',
+  version: '1.4.1',
   runtimeVersion: {
     policy: 'appVersion',
   },
@@ -32,7 +32,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   android: {
     package: 'com.terinit.rhythmicroutine',
-    versionCode: 11,
+    versionCode: 12,
     adaptiveIcon: {
       foregroundImage: './assets/rhythmic_routine_logo.png',
       backgroundColor: '#F8F4E8',
@@ -41,6 +41,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     permissions: [
       'android.permission.PACKAGE_USAGE_STATS',
       'com.terinit.rhythmicreader.permission.RECOVERY',
+      'com.terinit.rhythmicmeditation.permission.STATUS_ACCESS',
+      'com.terinit.rhythmicroutine.permission.READ_POLICY',
     ],
   },
   web: {
