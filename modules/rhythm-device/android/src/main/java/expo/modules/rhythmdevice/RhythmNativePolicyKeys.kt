@@ -22,6 +22,9 @@ object RhythmNativePolicyKeys {
     const val ATTENTION_DAY_PIN_JSON = "attention_day_pin_json"
     const val MORNING_MEDITATION_JSON = "morning_meditation_json"
     const val COMPANION_PACKAGES_JSON = "companion_packages_json"
+    // Ecosystem v1 — read-only RoutinePolicyProvider metadata for Rhythmic Home.
+    const val POLICY_PROJECTION_REVISION = "policy_projection_revision"
+    const val POLICY_SOURCE_INSTANCE_ID = "policy_source_instance_id"
     const val EXTRA_GROUP_ID = "extra_group_id"
     const val EXTRA_GROUP_NAME = "extra_group_name"
     const val EXTRA_COOLDOWN_ENDS_AT = "extra_cooldown_ends_at"

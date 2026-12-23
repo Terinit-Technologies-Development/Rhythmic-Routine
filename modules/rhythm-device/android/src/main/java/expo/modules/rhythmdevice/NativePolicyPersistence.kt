@@ -49,6 +49,7 @@ object NativePolicyPersistence {
         val accepted = editor.commit()
         if (accepted) {
             acceptedSets[key] = values
+            RoutinePolicyProjection.bumpRevisionOnCommit(context)
             return@withLock true
         }
         val restore = prefs.edit()
@@ -122,7 +123,7 @@ object NativePolicyPersistence {
         )
         // Initialize accepted lazily for every touched key before publishing.
         for (key in values.keys + removals) ensureLoaded(context, key)
-        persist(
+        val committed = persist(
             object : NativePolicyKeyValueStore {
                 override fun get(key: String): String? = prefs.getString(key, null)
                 override fun commit(values: Map<String, String>, removals: Set<String>): Boolean {
@@ -135,6 +136,10 @@ object NativePolicyPersistence {
             values,
             removals,
         )
+        if (committed) {
+            RoutinePolicyProjection.bumpRevisionOnCommit(context)
+        }
+        committed
     }
 
     internal fun acceptedValueForTests(key: String): String? = lock.withLock { accepted[key] }

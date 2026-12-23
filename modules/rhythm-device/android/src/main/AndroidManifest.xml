@@ -5,6 +5,10 @@
     <uses-permission
         android:name="android.permission.PACKAGE_USAGE_STATS"
         tools:ignore="ProtectedPermissions" />
+    <permission
+        android:name="com.terinit.rhythmicroutine.permission.READ_POLICY"
+        android:protectionLevel="signature" />
+    <uses-permission android:name="com.terinit.rhythmicroutine.permission.READ_POLICY" />
     <uses-permission android:name="com.terinit.rhythmicreader.permission.RECOVERY" />
     <uses-permission android:name="com.terinit.rhythmicmeditation.permission.STATUS_ACCESS" />
 
@@ -15,6 +19,8 @@
         </intent>
         <package android:name="com.terinit.rhythmicreader" />
         <package android:name="com.terinit.rhythmicmeditation" />
+        <package android:name="com.terinit.rhythmichome" />
+        <package android:name="com.terinit.rhythmichabits" />
     </queries>
 
     <application>
@@ -55,6 +61,12 @@
             android:exported="true"
             android:readPermission="com.terinit.rhythmicmeditation.permission.STATUS_ACCESS"
             android:writePermission="com.terinit.rhythmicmeditation.permission.STATUS_ACCESS" />
+        <provider
+            android:name=".RoutinePolicyProvider"
+            android:authorities="${applicationId}.policy"
+            android:exported="true"
+            android:grantUriPermissions="false"
+            android:readPermission="com.terinit.rhythmicroutine.permission.READ_POLICY" />
     </application>
 
 </manifest>

@@ -2,12 +2,12 @@
 
 | Attribute | Current Value |
 | :--- | :--- |
-| **Current Version** | `1.2.0` |
-| **Release Maturity** | **Internal Stable Release (Private / Internal Android)** |
+| **Current Version** | `1.4.1` (versionCode `12`, internal ecosystem readiness) |
+| **Release Maturity** | **Internal Candidate (Private / Internal Android)** |
 | **Licensing Model** | **Source-Available** ([Rhythmic-Routine Personal Use License](LICENSE)) |
 | **Commercial Licensing** | Available through [Terinit Technologies](COMMERCIAL_LICENSE.md) |
 | **Primary Codebase** | React Native (Expo SDK 57 / React 19 / TypeScript) |
-| **Automated Test Suite** | 355 tests passing across 67 suites (`npm test`) |
+| **Automated Test Suite** | 596+ JS tests & 177+ native unit tests (plus RoutinePolicyProjection & ResearchExport) |
 
 ---
 
